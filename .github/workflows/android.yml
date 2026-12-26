@@ -1,0 +1,44 @@
+name: Build the Android app
+
+# Builds the WeCrack phone app in the cloud and publishes an installable APK.
+# Run it from the Actions tab ("Run workflow"), or it runs by itself on every push.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install the Capacitor tools
+        run: npm ci
+
+      - name: Copy the web shell and plugins into the Android project
+        run: npx cap sync android
+
+      - name: Build the app (debug APK, installable right away)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Publish the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WeCrack-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

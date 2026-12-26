@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WeCrack</string>
+    <string name="title_activity_main">WeCrack</string>
+    <string name="package_name">app.wecrack.study</string>
+    <string name="custom_url_scheme">app.wecrack.study</string>
+    <string name="widget_description">Days left until your exam, and how long you studied today.</string>
+</resources>

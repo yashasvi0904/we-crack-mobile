@@ -1,0 +1,27 @@
+{
+  "appId": "app.wecrack.study",
+  "appName": "WeCrack",
+  "webDir": "www",
+  "server": {
+    "url": "https://wecrack.vercel.app",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#141010"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#141010",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#141010",
+      "overlaysWebView": false
+    }
+  }
+}
